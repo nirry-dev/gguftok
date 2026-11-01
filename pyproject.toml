@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gguftok"
+version = "0.1.0"
+description = "Count tokens and pack context straight from a GGUF model file, using the model's own tokenizer and context length. No weights loaded, pure standard library."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nirry", email = "labs@nirry.net" }]
+keywords = [
+    "gguf",
+    "tokenizer",
+    "llm",
+    "llama.cpp",
+    "bpe",
+    "sentencepiece",
+    "context-window",
+    "local-ai",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://nirry.net"
+Source = "https://github.com/nirry-dev/gguftok"
+Issues = "https://github.com/nirry-dev/gguftok/issues"
+
+[project.scripts]
+gguftok = "gguftok.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gguftok"]
+
+[tool.hatch.build.targets.sdist]
+include = ["gguftok", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
